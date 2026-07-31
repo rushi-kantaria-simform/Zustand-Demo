@@ -36,7 +36,7 @@ export const TaskCard = memo(function TaskCard({ id, viewMode }: TaskCardProps) 
   // object so this card only re-renders when one of THESE fields changes — not
   // on every unrelated store update (e.g. toggling another card's priority or
   // an inactive tag filter).
-  const { title, status, assigneeId, tags, priorityLevel, doneCount, subtaskCount } =
+  const { title, status, assigneeId, tags, priorityLevel, priorityNotes, doneCount, subtaskCount } =
     useBoundStore(
       useShallow((s) => {
         const task = s.tasks[id];
@@ -46,6 +46,7 @@ export const TaskCard = memo(function TaskCard({ id, viewMode }: TaskCardProps) 
           assigneeId: task.assigneeId,
           tags: task.tags,
           priorityLevel: task.metadata.priority.level,
+          priorityNotes: task.metadata.priority.notes,
           doneCount: task.metadata.subtasks.filter((st) => st.done).length,
           subtaskCount: task.metadata.subtasks.length,
         };
@@ -122,6 +123,13 @@ export const TaskCard = memo(function TaskCard({ id, viewMode }: TaskCardProps) 
             </li>
           ))}
         </ul>
+      )}
+
+      {priorityNotes && !compact && (
+        <div
+          className="mt-2 text-xs text-muted italic"
+          dangerouslySetInnerHTML={{ __html: priorityNotes }}
+        />
       )}
 
       <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
