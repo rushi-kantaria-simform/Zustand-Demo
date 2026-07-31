@@ -53,7 +53,7 @@ export function TaskBoard() {
     const list = Object.values(tasks).filter((task) => {
       const matchesSearch = query === '' || task.title.toLowerCase().includes(query);
       const matchesTags =
-        activeTags.size === 0 || task.tags.some((tag) => activeTags.has(tag));
+        activeTags.size === 0 || task.tags.every((tag) => activeTags.has(tag));
       return matchesSearch && matchesTags;
     });
 

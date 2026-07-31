@@ -24,7 +24,9 @@ export function ShareLinkButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-surface shadow-sm transition-colors hover:bg-primary-hover"
+      className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium shadow-sm transition-colors ${
+        copied ? 'bg-green-500 text-white' : 'bg-primary text-surface hover:bg-primary-hover'
+      }`}
     >
       {copied ? (
         <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
